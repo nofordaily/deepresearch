@@ -1,0 +1,240 @@
+[
+  {
+    "comparison": {
+      "keyword": "当前中国就业形势",
+      "keyword_repeat_same_order": true,
+      "keyword_page_count": 5,
+      "long_prompt_page_count": 5,
+      "shared_urls": 5
+    },
+    "runs": {
+      "keyword_before": {
+        "sent_prompt": "当前中国就业形势",
+        "metadata": {
+          "has_thoughts": false,
+          "tool_payload_fields": [
+            [
+              "pages",
+              "request_id",
+              "status",
+              "tools"
+            ]
+          ]
+        },
+        "pages": [
+          {
+            "title": "就业现状：在“宏观稳定”与“微观紧绷”之间 - 今日头条",
+            "url": "https://www.toutiao.com/article/7699123923618726440/"
+          },
+          {
+            "title": "2026年打工会越来越难吗？深度解析就业形势与应对策略_百度文库",
+            "url": "https://wenku.baidu.com/view/88aa11a722fff705cc1755270722192e453658af.html"
+          },
+          {
+            "title": "中国就业岗位现状：总量平稳之下，一场静默的结构大洗牌 - 今日头条",
+            "url": "https://m.toutiao.com/article/7700263527956709903/"
+          },
+          {
+            "title": "2026找工作很难吗 ",
+            "url": "https://aiqicha.baidu.com/details/ugknowledge?id=988f0da4db762f75f892b8fb0ef639ee"
+          },
+          {
+            "title": "中国2026年工作好找吗 ",
+            "url": "https://aiqicha.baidu.com/details/ugknowledge?id=624d17adb21f913322934d0f1b853f11"
+          }
+        ]
+      },
+      "existing_long_prompt": {
+        "sent_prompt": "请使用 WebSearch 搜索关键词：\"当前中国就业形势\"。\n仅返回 JSON 数组，每项包含 snippet（搜索结果片段）、url（原始链接）和 title（网页标题）。保留搜索到的原文和来源链接。无搜索结果时返回 []。",
+        "metadata": {
+          "has_thoughts": false,
+          "tool_payload_fields": [
+            [
+              "pages",
+              "request_id",
+              "status",
+              "tools"
+            ]
+          ]
+        },
+        "pages": [
+          {
+            "title": "中国2026年工作好找吗 ",
+            "url": "https://aiqicha.baidu.com/details/ugknowledge?id=624d17adb21f913322934d0f1b853f11"
+          },
+          {
+            "title": "就业现状：在“宏观稳定”与“微观紧绷”之间 - 今日头条",
+            "url": "https://www.toutiao.com/article/7699123923618726440/"
+          },
+          {
+            "title": "2026年打工会越来越难吗？深度解析就业形势与应对策略_百度文库",
+            "url": "https://wenku.baidu.com/view/88aa11a722fff705cc1755270722192e453658af.html"
+          },
+          {
+            "title": "2026找工作很难吗 ",
+            "url": "https://aiqicha.baidu.com/details/ugknowledge?id=988f0da4db762f75f892b8fb0ef639ee"
+          },
+          {
+            "title": "中国就业岗位现状：总量平稳之下，一场静默的结构大洗牌 - 今日头条",
+            "url": "https://m.toutiao.com/article/7700263527956709903/"
+          }
+        ]
+      },
+      "keyword_after": {
+        "sent_prompt": "当前中国就业形势",
+        "metadata": {
+          "has_thoughts": false,
+          "tool_payload_fields": [
+            [
+              "pages",
+              "request_id",
+              "status",
+              "tools"
+            ]
+          ]
+        },
+        "pages": [
+          {
+            "title": "就业现状：在“宏观稳定”与“微观紧绷”之间 - 今日头条",
+            "url": "https://www.toutiao.com/article/7699123923618726440/"
+          },
+          {
+            "title": "2026年打工会越来越难吗？深度解析就业形势与应对策略_百度文库",
+            "url": "https://wenku.baidu.com/view/88aa11a722fff705cc1755270722192e453658af.html"
+          },
+          {
+            "title": "中国就业岗位现状：总量平稳之下，一场静默的结构大洗牌 - 今日头条",
+            "url": "https://m.toutiao.com/article/7700263527956709903/"
+          },
+          {
+            "title": "2026找工作很难吗 ",
+            "url": "https://aiqicha.baidu.com/details/ugknowledge?id=988f0da4db762f75f892b8fb0ef639ee"
+          },
+          {
+            "title": "中国2026年工作好找吗 ",
+            "url": "https://aiqicha.baidu.com/details/ugknowledge?id=624d17adb21f913322934d0f1b853f11"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "comparison": {
+      "keyword": "Python pathlib Path.rename Windows",
+      "keyword_repeat_same_order": true,
+      "keyword_page_count": 5,
+      "long_prompt_page_count": 5,
+      "shared_urls": 5
+    },
+    "runs": {
+      "keyword_before": {
+        "sent_prompt": "Python pathlib Path.rename Windows",
+        "metadata": {
+          "has_thoughts": false,
+          "tool_payload_fields": [
+            [
+              "pages",
+              "request_id",
+              "status",
+              "tools"
+            ]
+          ]
+        },
+        "pages": [
+          {
+            "title": "Python 批量重命名文件实战：用 pathlib 安全整理下载文件夹",
+            "url": "https://bbs.huaweicloud.com/blogs/515116#1"
+          },
+          {
+            "title": "Python Pathlib: モダンなファイルパス操作ガイド - p1 = Path('/home/user/data",
+            "url": "https://docs.kanaries.net/ja/topics/Python/python-pathlib#2"
+          },
+          {
+            "title": "pathlib --- 物件導向檔案系統路徑¶ - 引數的順序 (link, target) 和",
+            "url": "https://python.github.io/python-docs-zh-tw/library/pathlib.html#4"
+          },
+          {
+            "title": "pathlib --- 物件導向檔案系統路徑¶ - Otherwise, the symlink is recreated at the destination",
+            "url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/library/pathlib.html#module-pathlib.types#4"
+          },
+          {
+            "title": "Doc/library/pathlib.rst - external/github.com/python/cpython - for root, dirs, files in top",
+            "url": "https://chromium.googlesource.com/external/github.com/python/cpython/+/b462f143ff9592179d82680d0156eedb74705ed4/Doc/library/pathlib.rst#3"
+          }
+        ]
+      },
+      "existing_long_prompt": {
+        "sent_prompt": "请使用 WebSearch 搜索关键词：\"Python pathlib Path.rename Windows\"。\n仅返回 JSON 数组，每项包含 snippet（搜索结果片段）、url（原始链接）和 title（网页标题）。保留搜索到的原文和来源链接。无搜索结果时返回 []。",
+        "metadata": {
+          "has_thoughts": false,
+          "tool_payload_fields": [
+            [
+              "pages",
+              "request_id",
+              "status",
+              "tools"
+            ]
+          ]
+        },
+        "pages": [
+          {
+            "title": "Python 批量重命名文件实战：用 pathlib 安全整理下载文件夹",
+            "url": "https://bbs.huaweicloud.com/blogs/515116#1"
+          },
+          {
+            "title": "pathlib --- 物件導向檔案系統路徑¶ - 引數的順序 (link, target) 和",
+            "url": "https://python.github.io/python-docs-zh-tw/library/pathlib.html#4"
+          },
+          {
+            "title": "pathlib --- 物件導向檔案系統路徑¶ - Otherwise, the symlink is recreated at the destination",
+            "url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/library/pathlib.html#module-pathlib.types#4"
+          },
+          {
+            "title": "Python Pathlib: モダンなファイルパス操作ガイド - p1 = Path('/home/user/data",
+            "url": "https://docs.kanaries.net/ja/topics/Python/python-pathlib#2"
+          },
+          {
+            "title": "Doc/library/pathlib.rst - external/github.com/python/cpython - for root, dirs, files in top",
+            "url": "https://chromium.googlesource.com/external/github.com/python/cpython/+/b462f143ff9592179d82680d0156eedb74705ed4/Doc/library/pathlib.rst#3"
+          }
+        ]
+      },
+      "keyword_after": {
+        "sent_prompt": "Python pathlib Path.rename Windows",
+        "metadata": {
+          "has_thoughts": false,
+          "tool_payload_fields": [
+            [
+              "pages",
+              "request_id",
+              "status",
+              "tools"
+            ]
+          ]
+        },
+        "pages": [
+          {
+            "title": "Python 批量重命名文件实战：用 pathlib 安全整理下载文件夹",
+            "url": "https://bbs.huaweicloud.com/blogs/515116#1"
+          },
+          {
+            "title": "Python Pathlib: モダンなファイルパス操作ガイド - p1 = Path('/home/user/data",
+            "url": "https://docs.kanaries.net/ja/topics/Python/python-pathlib#2"
+          },
+          {
+            "title": "pathlib --- 物件導向檔案系統路徑¶ - 引數的順序 (link, target) 和",
+            "url": "https://python.github.io/python-docs-zh-tw/library/pathlib.html#4"
+          },
+          {
+            "title": "pathlib --- 物件導向檔案系統路徑¶ - Otherwise, the symlink is recreated at the destination",
+            "url": "https://python.github.io/python-docs-zh-tw/pr-preview/pr-1148/library/pathlib.html#module-pathlib.types#4"
+          },
+          {
+            "title": "Doc/library/pathlib.rst - external/github.com/python/cpython - for root, dirs, files in top",
+            "url": "https://chromium.googlesource.com/external/github.com/python/cpython/+/b462f143ff9592179d82680d0156eedb74705ed4/Doc/library/pathlib.rst#3"
+          }
+        ]
+      }
+    }
+  }
+]
