@@ -23,12 +23,20 @@ load_dotenv()
 dp_api_key = os.getenv("dp")
 dp_url = "https://api.deepseek.com"
 
+# dp = ChatOpenAI(
+#     model = "deepseek-flash",
+#     api_key=dp_api_key,
+#     base_url=dp_url,
+#     temperature=0.7,
+# )
+#阿里云版
 dp = ChatOpenAI(
-    model = "deepseek-flash",
-    api_key=dp_api_key,
-    base_url=dp_url,
+    model = "deepseek-v4.1-flash",
+    api_key= os.getenv("aliyun"),
+    base_url= os.getenv("aliyun_base_url"),
     temperature=0.7,
 )
+
 
 
 import os
