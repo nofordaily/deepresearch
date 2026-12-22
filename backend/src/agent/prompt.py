@@ -106,7 +106,7 @@ reflection_prompt = """ # 任务说明
 <param>
  <attribute>follow_up_queries</attribute>
  <type>List</type>
- <description>如果is_sufficient是false，则需要提供后续的搜索主题的内容，重点参考knowledge_gap提及的内容</description>
+ <description>如果is_sufficient是false，则需要提供后续的搜索主题的关键字（关键字需要精炼，原则上不超过15个字），重点参考knowledge_gap提及的内容</description>
 </param>
 
 <param>

@@ -1,7 +1,7 @@
 """
 四个节点：关键字生成->搜索获取摘要->反思是否完善，不完善则生成补搜关键字，跳回上一个补搜，完善则到下一个节点->生成规范报告
 """
-from base_llm import keyword_generate_agent, reflection_agent, search_summary_agent,report_agent
+from base_llm import keyword_generate_agent, reflection_agent, search_summary_agent,report_agent    
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage,AIMessage
 from langgraph.graph import START,END,StateGraph
@@ -69,5 +69,5 @@ builder.add_conditional_edges("reflection_search",reflection_router,["search","r
 
 graph = builder.compile(name="deepresearch")
 
-response = graph.invoke({"message":HumanMessage(content = "帮我分析一下现在成都的就业形式",),"keyword_top_line" : 10,"reflection_top_now" : 3})["message"][-1].content
+response = graph.invoke({"message":HumanMessage(content = "帮我分析一下现在成都的就业形式",),"keyword_top_line" : 3,"reflection_top_now" : 3})["message"][-1].content
 print(response)

@@ -1,5 +1,9 @@
+from pathlib import Path
+
+
 import json
 import re
+from contextvars import ContextVar
 from datetime import date
 
 from langchain_core.messages import AIMessage
@@ -18,10 +22,9 @@ else:
     from prompt import report_prompt
     from prompt import search_prompt
 
-load_dotenv()
-
-dp_api_key = os.getenv("dp")
-dp_url = "https://api.deepseek.com"
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+# dp_api_key = os.getenv("dp")
+# dp_url = "https://api.deepseek.com"
 
 # dp = ChatOpenAI(
 #     model = "deepseek-flash",
@@ -156,8 +159,11 @@ def _parse_web_search_results(text: str) -> list[dict[str, str]]:
     return payload
 
 
-def search_summary_agent(keyword: str) -> list[str]:
-    """返回 [摘要, 摘要中第一个可与搜索结果核对的 URL]。"""
+search_result_id = ContextVar("search_result_id", default="1")
+
+
+def search_summary_agent(keyword: str) -> list[list[list[str]]]:
+    """返回 [逐页摘要列表, 逐页 URL 列表]，每页对应一个单元素列表。"""
     keyword = keyword.strip()
     if not keyword:
         raise ValueError("搜索关键词不能为空")
@@ -187,45 +193,52 @@ def search_summary_agent(keyword: str) -> list[str]:
     #     raise ValueError("百炼 WebSearch 必须返回包含 snippet、url、title 的 JSON 数组")
     results = _parse_web_search_results(search_response.text)
 
-    values = {
-        "current_date": date.today().isoformat(),
-        "query": keyword,
-        "web_search_result": json.dumps(results, ensure_ascii=False),
-    }
-    prompt = re.sub(
-        r"\{(current_date|query|web_search_result)\}",
-        lambda match: values[match[1]],
-        search_prompt,
-    )
-    response = dp.invoke(prompt)
-    summary = _unwrap_response_text(response.content) if isinstance(response.content, str) else ""
-    if not summary:
-        raise ValueError("DeepSeek 未返回摘要文本")
+    summaries: list[list[str]] = []
+    summary_urls: list[list[str]] = []
+    current_date = date.today().isoformat()
+    for result_id, result in enumerate(results, start=int(search_result_id.get())):
+        values = {
+            "current_date": current_date,
+            "query": keyword,
+            "web_search_result": json.dumps([result], ensure_ascii=False),
+        }
+        prompt = re.sub(
+            r"\{(current_date|query|web_search_result)\}",
+            lambda match: values[match[1]],
+            search_prompt,
+        )
+        response = dp.invoke(prompt)
+        summary = _unwrap_response_text(response.content) if isinstance(response.content, str) else ""
+        if not summary:
+            raise ValueError(f"DeepSeek 未返回第 {result_id} 个网页的摘要文本")
 
-    first_citation_at = len(summary)
-    source_url = ""
-    for result in results:
-        url = result["url"].strip()
-        if not url:
-            continue
-        citation_at = summary.find(f"]({url})")
-        if 0 <= citation_at < first_citation_at:
-            first_citation_at = citation_at
-            source_url = url
+        source_url = result["url"].strip()
+        summaries.append([f"id：{result_id} {summary} url：{source_url}"])
+        summary_urls.append([f"id：{result_id} url：{source_url}"])
 
-    return [summary, source_url]
+    return [summaries, summary_urls]
 
 
-def reflection_agent(quary: str, summary: list[str], keyword_top_line: int) -> list[list[str]]:
+def reflection_agent(
+    quary: str, summary: list[list[list[str]]] | list[str], keyword_top_line: int
+) -> list[list[str]]:
     """根据当前摘要评估资料覆盖度，并提供补搜关键词和对应原因。"""
     if keyword_top_line < 0:
         raise ValueError("keyword_top_line 不能为负数")
+
+    summary_texts: list[str] = []
+    for keyword_summaries in summary:
+        if isinstance(keyword_summaries, str):
+            summary_texts.append(keyword_summaries)
+        else:
+            for page_summary in keyword_summaries:
+                summary_texts.extend(page_summary)
 
     values = {
         "research_topic": quary,
         "current_date": date.today().isoformat(),
         "number_queries": str(keyword_top_line),
-        "summaries": "\n\n".join(summary),
+        "summaries": "\n\n".join(summary_texts),
     }
     prompt = re.sub(
         r"\{(research_topic|current_date|number_queries|summaries)\}",
