@@ -3,7 +3,6 @@ from pathlib import Path
 
 import json
 import re
-from contextvars import ContextVar
 from datetime import date
 
 from langchain_core.messages import AIMessage
@@ -152,18 +151,15 @@ def _parse_web_search_results(text: str) -> list[dict[str, str]]:
 
     if not isinstance(payload, list) or any(
         not isinstance(item, dict)
-        or not all(isinstance(item.get(field), str) for field in ("snippet", "url", "title"))
+        or not all(isinstance(item.get(field), str) and item[field].strip() for field in ("snippet", "url"))
         for item in payload
     ):
-        raise ValueError("百炼 WebSearch 必须返回包含 snippet、url、title 的 JSON 数组")
+        raise ValueError("百炼 WebSearch 每条结果必须包含非空 snippet 和 url")
     return payload
 
 
-search_result_id = ContextVar("search_result_id", default="1")
-
-
-def search_summary_agent(keyword: str) -> list[list[list[str]]]:
-    """返回 [逐页摘要列表, 逐页 URL 列表]，每页对应一个单元素列表。"""
+def search_summary_agent(keyword: str) -> list[list[str]]:
+    """返回 [摘要列表, URL 列表]，相同索引对应同一条搜索结果。"""
     keyword = keyword.strip()
     if not keyword:
         raise ValueError("搜索关键词不能为空")
@@ -172,73 +168,42 @@ def search_summary_agent(keyword: str) -> list[list[list[str]]]:
     if not app_id:
         raise RuntimeError("缺少百炼 WebSearch 应用配置 search_id_aliyun")
 
-    search_response = client.apps.completions.create(
-        app_id=app_id,
-        # prompt=(
-        #     f"请使用 WebSearch 搜索关键词：{json.dumps(keyword, ensure_ascii=False)}。\n"
-        #     "仅返回 JSON 数组，每项包含 snippet（搜索结果片段）、url（原始链接）和 title（网页标题）。"
-        #     "保留搜索到的原文和来源链接。无搜索结果时返回 []。"
-        # ),
-        prompt=keyword,
-    )
+    search_response = client.apps.completions.create(app_id=app_id, prompt=keyword)
     if not isinstance(search_response.text, str) or not search_response.text.strip():
         raise ValueError("百炼 WebSearch 未返回搜索结果文本")
 
-    # results = json.loads(_unwrap_response_text(search_response.text))
-    # if not isinstance(results, list) or any(
-    #     not isinstance(item, dict)
-    #     or not all(isinstance(item.get(field), str) for field in ("snippet", "url", "title"))
-    #     for item in results
-    # ):
-    #     raise ValueError("百炼 WebSearch 必须返回包含 snippet、url、title 的 JSON 数组")
     results = _parse_web_search_results(search_response.text)
 
-    summaries: list[list[str]] = []
-    summary_urls: list[list[str]] = []
+    summaries: list[str] = []
+    summary_urls: list[str] = []
     current_date = date.today().isoformat()
-    for result_id, result in enumerate(results, start=int(search_result_id.get())):
-        values = {
-            "current_date": current_date,
-            "query": keyword,
-            "web_search_result": json.dumps([result], ensure_ascii=False),
-        }
-        prompt = re.sub(
-            r"\{(current_date|query|web_search_result)\}",
-            lambda match: values[match[1]],
-            search_prompt,
+    for result_id, result in enumerate(results, start=1):
+        prompt = search_prompt.format(
+            current_date=current_date, query=keyword, web_search_result=result["snippet"],
         )
         response = dp.invoke(prompt)
         summary = _unwrap_response_text(response.content) if isinstance(response.content, str) else ""
         if not summary:
             raise ValueError(f"DeepSeek 未返回第 {result_id} 个网页的摘要文本")
 
-        source_url = result["url"].strip()
-        summaries.append([f"id：{result_id} {summary} url：{source_url}"])
-        summary_urls.append([f"id：{result_id} url：{source_url}"])
+        summaries.append(summary)
+        summary_urls.append(result["url"].strip())
 
     return [summaries, summary_urls]
 
 
 def reflection_agent(
-    quary: str, summary: list[list[list[str]]] | list[str], keyword_top_line: int
+    quary: str, summary: list[str], keyword_top_line: int
 ) -> list[list[str]]:
     """根据当前摘要评估资料覆盖度，并提供补搜关键词和对应原因。"""
     if keyword_top_line < 0:
         raise ValueError("keyword_top_line 不能为负数")
 
-    summary_texts: list[str] = []
-    for keyword_summaries in summary:
-        if isinstance(keyword_summaries, str):
-            summary_texts.append(keyword_summaries)
-        else:
-            for page_summary in keyword_summaries:
-                summary_texts.extend(page_summary)
-
     values = {
         "research_topic": quary,
         "current_date": date.today().isoformat(),
         "number_queries": str(keyword_top_line),
-        "summaries": "\n\n".join(summary_texts),
+        "summaries": "\n\n".join(summary),
     }
     prompt = re.sub(
         r"\{(research_topic|current_date|number_queries|summaries)\}",

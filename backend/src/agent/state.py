@@ -12,8 +12,8 @@ class AllState(BaseModel):
     #并行
     keyword_all :Annotated[list,add] = None #搜索过的关键字
     reason_all :Annotated[list[str],add] = None #所有关键字的搜索原因
-    summary :Annotated[list[list],add] = None #所有搜索结果的摘要
-    summary_url : Annotated[list[list],add] = None #源url
+    summary: Annotated[list[str], add] = Field(default_factory=list)
+    summary_url: Annotated[list[str], add] = Field(default_factory=list)
     #并行
     reason :list[str] = None #当前需要搜索的关键字的搜索原因
     keyword : list[str] = None #当前需要搜索的关键字
